@@ -1,0 +1,147 @@
+<section class="choose-need">
+  <h2>Choose what you need</h2>
+
+  <div class="choose-grid">
+
+    <!-- Card 1 -->
+    <div class="choose-card">
+      <div class="card-image">
+        <img
+          src="{{ 'tile1.png' | asset_url }}"
+          alt="Source Your Innovation"
+          width="900"
+          height="500"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="card-body">
+        <ul>
+          <li><span class="tick">✔</span> Factory Sourcing &amp; Prototyping</li>
+          <li><span class="tick">✔</span> Costing &amp; Negotiation</li>
+          <li><span class="tick">✔</span> Branding &amp; Packaging</li>
+        </ul>
+
+        <div class="btn-wrap">
+          <a href="#" class="btn primary">Start Innovation Sourcing</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="choose-card">
+      <div class="card-image">
+        <img
+          src="{{ 'tile2.png' | asset_url }}"
+          alt="Bulk Import on Demand"
+          width="900"
+          height="500"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="card-body">
+        <ul>
+          <li><span class="tick">✔</span> Supplier Quotes &amp; Comparisons</li>
+          <li><span class="tick">✔</span> Quality Checks &amp; Inspections</li>
+          <li><span class="tick">✔</span> Shipping &amp; Logistics</li>
+        </ul>
+
+        <div class="btn-wrap">
+          <a href="#" class="btn primary">Request Bulk Import Quote</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.choose-need {
+  padding: 90px 40px;
+  background: #f6f8fb;
+  text-align: center;
+}
+
+.choose-need h2 {
+  font-size: 36px;
+  margin-bottom: 55px;
+  font-weight: 700;
+}
+
+.choose-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 35px;
+}
+
+/* CARD */
+.choose-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+  overflow: hidden;
+}
+
+/* IMAGE */
+.card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* CONTENT */
+.card-body {
+  padding: 30px;
+  text-align: left;
+}
+
+.choose-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 28px;
+}
+
+.choose-card ul li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* ORANGE TICK */
+.tick {
+  color: #f36b21;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+/* BUTTON WRAPPER */
+.btn-wrap {
+  text-align: center;
+}
+
+/* BUTTON */
+.btn.primary {
+  background: #f36b21;
+  color: #ffffff;
+  padding: 14px 26px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Choose what you need",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Choose what you need",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

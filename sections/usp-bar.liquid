@@ -1,0 +1,138 @@
+{% stylesheet %}
+.usp-bar {
+  background: #ffffff;
+  width: 100%;
+  padding: 40px 24px;
+}
+
+.usp-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* Item */
+.usp-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform 0.25s ease;
+}
+
+.usp-item:hover {
+  transform: translateY(-6px);
+}
+
+/* Icon */
+.usp-icon {
+  width: 48px;
+  height: 48px;
+  background: #fff4ec;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.usp-item:hover .usp-icon {
+  transform: scale(1.08);
+}
+
+.usp-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: #f97316;
+}
+
+/* Text */
+.usp-text h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.usp-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+{% endstylesheet %}
+
+<section class="usp-bar">
+  <div class="usp-container">
+
+    <!-- 1 -->
+    <div class="usp-item">
+      <div class="usp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M20.59 13.41L11 3.83V3H4v7h.83l9.59 9.59a2 2 0 0 0 2.83 0l3.34-3.34a2 2 0 0 0 0-2.83z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+      </div>
+      <div class="usp-text">
+        <h4>Up to 70% Off</h4>
+        <p>Massive savings on quality home improvement products</p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="usp-item">
+      <div class="usp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="usp-text">
+        <h4>Quality Guaranteed</h4>
+        <p>All products inspected before sale</p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="usp-item">
+      <div class="usp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <rect x="1" y="3" width="15" height="13"/>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/>
+          <circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <div class="usp-text">
+        <h4>Fast Delivery</h4>
+        <p>Quick shipping on all orders</p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="usp-item">
+      <div class="usp-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"/>
+          <polyline points="3.29 7 12 12 20.71 7"/>
+        </svg>
+      </div>
+      <div class="usp-text">
+        <h4>New Arrivals Daily</h4>
+        <p>Fresh inventory added every day</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "USP Bar",
+  "settings": [],
+  "presets": [
+    {
+      "name": "USP Bar"
+    }
+  ]
+}
+{% endschema %}

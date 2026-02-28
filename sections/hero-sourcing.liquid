@@ -1,0 +1,156 @@
+<section class="hero">
+  <div class="hero-content">
+    <h1>
+      Bring Your Product Idea to Market —
+      <br />
+      or Bulk Import What You Need
+    </h1>
+
+    <p>
+      Grandport International helps you source trusted manufacturers, negotiate pricing,
+      and manage quality from concept to delivery.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#" class="btn primary">Request a Quote</a>
+      <a href="#" class="btn secondary">Talk to a Sourcing Specialist</a>
+    </div>
+
+    <small>B2B Only · UAE-Based · Global Supplier Network</small>
+  </div>
+</section>
+
+
+<style>
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: url('{{ "banner.jpg" | asset_url }}') center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* CONTENT WRAPPER */
+.hero-content {
+  max-width: 900px;
+  width: 100%;
+  padding: 40px 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* HEADLINE – fluid scaling */
+.hero-content h1 {
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+/* DESCRIPTION */
+.hero-content p {
+  font-size: clamp(14px, 2.5vw, 16px);
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+/* BUTTON GROUP */
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+/* BUTTON BASE */
+.btn {
+  padding: 14px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  min-width: 220px;
+  text-align: center;
+}
+
+/* PRIMARY / SECONDARY */
+.btn.primary {
+  background: #f36b21;
+  color: #ffffff;
+}
+
+.btn.secondary {
+  background: #ffffff;
+  color: #1f3a5f;
+}
+
+/* FOOTNOTE */
+.hero-content small {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* ========================= */
+/* 📱 SMALL PHONES (<=480px) */
+/* ========================= */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 100svh;
+    padding: 16px;
+  }
+
+  .hero-content {
+    padding: 30px 10px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* ========================= */
+/* 📱 PHONES & SMALL TABLETS */
+/* ========================= */
+@media (max-width: 768px) {
+  .hero-content {
+    max-width: 100%;
+  }
+}
+
+/* ========================= */
+/* 💻 LARGE SCREENS (>=1440px) */
+/* ========================= */
+@media (min-width: 1440px) {
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+  }
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Hero Sourcing",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Hero Sourcing",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}

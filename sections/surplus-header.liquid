@@ -1,0 +1,250 @@
+{% stylesheet %}
+.custom-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  width: 100%;
+}
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #000;
+}
+
+.logo-circle {
+  width: 42px;
+  height: 42px;
+  background: #f97316;
+  color: #fff;
+  font-weight: 700;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.brand-tagline {
+  font-size: 12px;
+  color: #666;
+}
+
+/* NAVIGATION */
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  position: relative;
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  font-size: 14px;
+  transition: color 0.25s ease;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background-color: #f97316;
+  transition: width 0.25s ease;
+}
+
+.main-nav a:hover {
+  color: #f97316;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+/* ICONS */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon {
+  position: relative;
+  font-size: 18px;
+  color: #000;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+/* SHAKE ANIMATION */
+@keyframes icon-shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+  75% { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.icon:hover {
+  color: #f97316;
+  animation: icon-shake 0.5s ease-in-out;
+}
+
+/* CART COUNT */
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #f97316;
+  color: #fff;
+  font-size: 11px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+{% endstylesheet %}
+
+<header class="custom-header">
+  <div class="header-container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <a href="{{ routes.root_url }}">
+        <div class="logo-circle">
+          {{ section.settings.logo_letter }}
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">{{ section.settings.brand_name }}</span>
+          <span class="brand-tagline">{{ section.settings.brand_tagline }}</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- NAV -->
+    <nav class="main-nav">
+      <ul>
+        {% for block in section.blocks %}
+          {% if block.type == 'menu_link' %}
+            <li>
+              <a href="{{ block.settings.link_url }}">
+                {{ block.settings.link_label }}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <!-- ICONS -->
+    <div class="header-icons">
+
+      <!-- SEARCH ICON (exact style) -->
+      <a href="{{ routes.search_url }}" class="icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <line x1="16.65" y1="16.65" x2="22" y2="22"
+                stroke="currentColor" stroke-width="2"
+                stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <!-- CART ICON -->
+      <a href="{{ routes.cart_url }}" class="icon">
+        🛒
+        {% if cart.item_count > 0 %}
+          <span class="cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+
+    </div>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_letter",
+      "label": "Logo Letter",
+      "default": "S"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "Surplus Supply"
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Brand Tagline",
+      "default": "Home Improvement Deals"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu_link",
+      "name": "Menu Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link Text"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Custom Header",
+      "blocks": [
+        { "type": "menu_link", "settings": { "link_label": "Categories" } },
+        { "type": "menu_link", "settings": { "link_label": "Today's Deals" } },
+        { "type": "menu_link", "settings": { "link_label": "About Us" } },
+        { "type": "menu_link", "settings": { "link_label": "Contact" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

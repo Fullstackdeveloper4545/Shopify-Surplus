@@ -1,0 +1,213 @@
+{% stylesheet %}
+.shop-category {
+  background: #f9fafb;
+  padding: 90px 24px;
+}
+
+.shop-category-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Heading */
+.shop-category-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.shop-category-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 60px;
+}
+
+/* Grid wrapper */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  justify-items: center;
+}
+
+/* Card */
+.category-card {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 26px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid transparent;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  border-color: #f97316;
+}
+
+/* Icon */
+.category-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  background: #fff4ec;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: #f97316;
+}
+
+/* Text */
+.category-text {
+  text-align: left;
+}
+
+.category-text h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.category-text p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* Center last single card */
+.category-card.single {
+  grid-column: 2 / 3;
+}
+{% endstylesheet %}
+
+<section class="shop-category" id="shop-by-category">
+
+  <div class="shop-category-container">
+
+    <h2 class="shop-category-title">Shop by Category</h2>
+    <p class="shop-category-subtitle">
+      Browse our inventory of quality surplus home improvement<br>
+      products
+    </p>
+
+    <div class="category-grid">
+
+      <!-- Row 1 -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M3 12h18M6 12v8M18 12v8M6 4h12v4H6z"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Kitchen</h4>
+          <p>Sinks, faucets, cabinets, and kitchen essentials</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M3 12h18M7 12V6a5 5 0 0 1 10 0v6"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Bath</h4>
+          <p>Vanities, toilets, showers, and bath fixtures</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M7 2v11h3v9l7-12h-4l3-8z"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Electrical</h4>
+          <p>Outlets, switches, lighting, and wiring</p>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <rect x="4" y="2" width="16" height="20"/>
+            <circle cx="15" cy="12" r="1"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Doors & Windows</h4>
+          <p>Interior doors, exterior doors, and window units</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M14 7l3 3-9 9H5v-3l9-9z"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Building Materials</h4>
+          <p>Lumber, drywall, insulation, and hardware</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M14 7l3 3-9 9H5v-3l9-9z"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Tools</h4>
+          <p>Power tools, hand tools, and accessories</p>
+        </div>
+      </div>
+
+      <!-- Row 3 (centered single) -->
+      <div class="category-card single">
+        <div class="category-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+        </div>
+        <div class="category-text">
+          <h4>Miscellaneous</h4>
+          <p>Paint, outdoor, garden, and more</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Category",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Shop by Category"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,209 @@
+<style>
+  .info-section {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    padding: 60px 40px;
+    background: #f9fafb;
+    font-family: Inter, sans-serif;
+  }
+
+  /* ================= CARD ================= */
+  .info-card {
+    width: 520px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 36px;
+    border: 2px dashed #94a3b8;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
+  }
+
+  /* Card Hover */
+  .info-card:hover {
+    border-color: #f97316;
+    transform: translateY(-6px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+  }
+
+  .info-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+
+  .info-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 14px;
+  }
+
+  /* ================= BUTTON ================= */
+  .info-btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: #f97316;
+    color: #ffffff;
+    font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  /* Button Hover */
+  .info-btn:hover {
+    background: #ea580c;
+    transform: translateY(-2px);
+  }
+
+  /* ================= PAYMENT ICONS ================= */
+  .payment-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center;
+  }
+
+  .payment-icons span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .visa { background: #1a1f71; }
+  .mc { background: #eb001b; }
+  .disc { background: #ff6000; }
+  .dc { background: #0051ba; }
+  .pp { background: #003087; }
+</style>
+
+<div class="info-section">
+
+  <!-- LEFT CARD -->
+  <div class="info-card">
+    <h3>Our Speed</h3>
+
+    <p>
+      We offer same day fulfillment to the entire United States if order is
+      placed by 3PM EST, Monday through Saturday.
+    </p>
+
+    <p>
+      Get free ground shipping on all orders after you sign in.
+    </p>
+
+    <a href="#" class="info-btn">
+      Register/Sign in to get free shipping
+    </a>
+  </div>
+
+  <!-- RIGHT CARD -->
+  <div class="info-card">
+    <h3>Our Terms</h3>
+
+    <p>
+      Most businesses can get up to $25,000 net 30-day terms instantly approved.
+    </p>
+
+    <p>
+      Once approved, you get flexible payment plans.
+    </p>
+
+    <p>
+      We also accept
+    </p>
+
+    <div class="payment-icons">
+      <span class="visa">VISA</span>
+      <span class="mc">MC</span>
+      <span class="disc">D</span>
+      <span class="dc">DC</span>
+      <span class="pp">PP</span>
+    </div>
+
+    <a href="#" class="info-btn" style="margin-top: 24px;">
+      Learn More
+    </a>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Speed & Terms Info",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "info_card",
+      "name": "Info Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Our Speed"
+        },
+        {
+          "type": "textarea",
+          "id": "paragraph_1",
+          "label": "Paragraph 1",
+          "default": "We offer same day fulfillment to the entire United States if order is placed by 3PM EST, Monday through Saturday."
+        },
+        {
+          "type": "textarea",
+          "id": "paragraph_2",
+          "label": "Paragraph 2",
+          "default": "Get free ground shipping on all orders after you sign in."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Register/Sign in to get free shipping"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_payments",
+          "label": "Show Payment Icons",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Speed & Our Terms",
+      "blocks": [
+        {
+          "type": "info_card",
+          "settings": {
+            "heading": "Our Speed",
+            "show_payments": false
+          }
+        },
+        {
+          "type": "info_card",
+          "settings": {
+            "heading": "Our Terms",
+            "paragraph_1": "Most businesses can get up to $25,000 net 30-day terms instantly approved.",
+            "paragraph_2": "Once approved, you get flexible payment plans.",
+            "button_text": "Learn More",
+            "show_payments": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

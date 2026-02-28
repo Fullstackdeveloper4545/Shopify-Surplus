@@ -1,0 +1,329 @@
+<style>
+  .site-footer {
+    background: radial-gradient(circle at top, #1f2937 0%, #020617 55%, #000000 100%);
+    color: #94a3b8;
+    font-family: Inter, sans-serif;
+    padding: 70px 80px 30px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    gap: 70px;
+    max-width: 1400px;
+    margin: auto;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo span {
+    background: #f97316;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-col h4 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+
+  .footer-col p,
+  .footer-col li {
+    font-size: 14px;
+    line-height: 1.7;
+    list-style: none;
+    margin-bottom: 8px;
+  }
+
+  .footer-col ul {
+    padding: 0;
+    margin: 0;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  /* Newsletter */
+  .newsletter-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .newsletter-box input {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 999px;
+    border: none;
+    background: #1f2937;
+    color: #fff;
+    outline: none;
+  }
+
+  .newsletter-box button {
+    background: #f97316;
+    border: none;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s ease;
+  }
+
+  .newsletter-box button:hover {
+    background: #ea580c;
+  }
+
+  /* Social Icons */
+  .social-icons {
+    display: flex;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .social-icons a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #1f2937;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.25s ease, color 0.25s ease;
+    text-decoration: none;
+  }
+
+  .social-icons a:hover {
+    background: #f97316;
+    color: #ffffff;
+  }
+
+  /* Bottom bar */
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 50px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .payment-icons span {
+    background: #111827;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-left: 6px;
+    font-weight: 600;
+    font-size: 11px;
+    color: #fff;
+  }
+</style>
+
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <!-- Brand -->
+    <div class="footer-col">
+      <div class="footer-logo">
+        <span>E</span> EpicRise Electronics
+      </div>
+      <p>
+        A trusted electronics distributor specializing in supply chain sourcing,
+        B2B sales, and marketing solutions.
+      </p>
+
+      <div class="contact-item">📞 (302) 200-3165</div>
+      <div class="contact-item">✉️ info@epicriseelectronics.com</div>
+      <div class="contact-item">📍 3 Germay Drive, Unit 5, Wilmington, DE, 19804</div>
+    </div>
+
+    <!-- Business Services -->
+    <div class="footer-col">
+      <h4>Business Services</h4>
+      <ul>
+        <li>Net-30 Term</li>
+        <li>Request a Return</li>
+        <li>Warranty Claim</li>
+        <li>Bulk Quote</li>
+        <li>Deal Registration</li>
+      </ul>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Contact Us</li>
+        <li>Blog</li>
+        <li>Video</li>
+        <li>FAQs</li>
+        <li>Terms of Service</li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Subscribe to get updates on new products and exclusive deals.</p>
+
+      <form class="newsletter-box" onsubmit="event.preventDefault(); subscribeEmail();">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+
+      <div class="social-icons">
+        <a href="#" title="LinkedIn">in</a>
+        <a href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom">
+    <div>Copyright EpicRiseElectronics 2025 | All Rights Reserved.</div>
+
+    <div class="payment-icons">
+      <span>VISA</span>
+      <span>MC</span>
+      <span>D</span>
+      <span>DC</span>
+      <span>PP</span>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  function subscribeEmail() {
+    const email = document.getElementById("newsletterEmail").value;
+    alert("Subscribed successfully with: " + email);
+    document.getElementById("newsletterEmail").value = "";
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Footer Main",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "EpicRise Electronics"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand Description",
+      "default": "A trusted electronics distributor specializing in supply chain sourcing, B2B sales, and marketing solutions."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "(302) 200-3165"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email Address",
+      "default": "info@epicriseelectronics.com"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Address",
+      "default": "3 Germay Drive, Unit 5, Wilmington, DE, 19804"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "footer_links",
+      "name": "Footer Links Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "column_title",
+          "label": "Column Title",
+          "default": "Column Title"
+        },
+        {
+          "type": "textarea",
+          "id": "links",
+          "label": "Links (one per line)",
+          "default": "Link 1\nLink 2\nLink 3"
+        }
+      ]
+    },
+    {
+      "type": "social_links",
+      "name": "Social Links",
+      "settings": [
+        {
+          "type": "url",
+          "id": "linkedin",
+          "label": "LinkedIn URL"
+        },
+        {
+          "type": "url",
+          "id": "youtube",
+          "label": "YouTube URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Epic Footer",
+      "blocks": [
+        {
+          "type": "footer_links",
+          "settings": {
+            "column_title": "Business Services",
+            "links": "Net-30 Term\nRequest a Return\nWarranty Claim\nBulk Quote\nDeal Registration"
+          }
+        },
+        {
+          "type": "footer_links",
+          "settings": {
+            "column_title": "Company",
+            "links": "About Us\nContact Us\nBlog\nVideo\nFAQs\nTerms of Service"
+          }
+        },
+        {
+          "type": "social_links"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

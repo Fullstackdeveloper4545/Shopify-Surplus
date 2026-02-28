@@ -1,0 +1,333 @@
+<style>
+  .mega-footer {
+    position: relative;
+    padding: 80px 60px;
+    background: radial-gradient(circle at top, #1f2937 0%, #020617 55%, #000000 100%);
+    color: #cbd5f5;
+    font-family: Inter, sans-serif;
+  }
+
+  /* Ribbon */
+  .offer-ribbon {
+    position: absolute;
+    left: -40px;
+    top: 80px;
+    background: #f97316;
+    color: #ffffff;
+    padding: 10px 60px;
+    transform: rotate(-45deg);
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .footer-column h3 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .footer-group {
+    margin-bottom: 32px;
+  }
+
+  .footer-group h4 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .footer-group p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #94a3b8;
+  }
+
+  .footer-group p span {
+    color: #64748b;
+  }
+</style>
+
+<div class="mega-footer">
+
+  <div class="offer-ribbon">Get 5% off</div>
+
+  <div class="footer-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="footer-column">
+      <h3>Shop By Brands &gt;&gt;</h3>
+
+      <div class="footer-group">
+        <h4>Fanvil</h4>
+        <p>
+          Fanvil Distributor | Fanvil Pa2 | Fanvil Pa3 | Fanvil Phones |
+          Fanvil Sip Healthcare Intercom | Fanvil Sip Phone System |
+          Fanvil Sip Phone System In Bulk | Fanvil Sip Phones |
+          Fanvil Sip Wireless Phones In Bulk | Fanvil V64 |
+          Speaker Wall Mounts | Bluetooth Speakerphone |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Peplink</h4>
+        <p>
+          Peplink Router | Cellular Wifi Router | Wifi Modem Router |
+          Cellular Modem | Network Router | 5g Cellular Router |
+          5g Internet Router | 5g Wireless Router |
+          Internet Wifi Router | Peplink Speedfusion |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Teltonika</h4>
+        <p>
+          Teltonika Switch | Teltonika Managed Switch |
+          Industrial Cellular Router | Teltonika Wi-Fi |
+          Teltonika DIN Rail Switch | Usb Cellular Modems |
+          Teltonika Rut240 | Cellular modem router |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Yeastar</h4>
+        <p>
+          Yeastar Switch | Yeastar Telephone Adapter |
+          Telephone Adapter | Yeastar Phone System |
+          Business Phone System | Hosted Phone System |
+          Cloud Voip System | Yeastar Voip Pbx
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="footer-column">
+      <h3>Shop By Categories &gt;&gt;</h3>
+
+      <div class="footer-group">
+        <h4>Barcode Printers</h4>
+        <p>
+          Barcode Label Printer | Barcode Printer |
+          Printer Wholesale | Wholesale Label Printers |
+          Buy Zebra Zd411 Printer On Sale |
+          Industrial Thermal Label Printer |
+          Thermal Transfer Label Printers |
+          Zebra Industrial Thermal Label Printer |
+          Zebra Label Printers | Zebra Shipping Label Printer |
+          Zebra Thermal Printer 4x6 |
+          Zebra Zt230 Barcode Printer |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Scanners</h4>
+        <p>
+          2d Barcode Scanner | Zebra Barcode Scanner |
+          Usb Hand Scanner Barcode |
+          Zebra Ds3678 ER Barcode Scanner |
+          Zebra Ds4608 Barcode Scanner |
+          Zebra Li3678 Barcode Scanner |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Networking Solutions</h4>
+        <p>
+          Networking Solutions | Web Networking Solutions |
+          Networking Solutions Services |
+          Networking Solutions Gadgets |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>VoIP Phones</h4>
+        <p>
+          Internet Based Phone | Sip Wireless Phones |
+          Wireless Hotel Phone System |
+          Business Phone Systems |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Industrial Measuring Equipment</h4>
+        <p>
+          Industrial Measurement Equipment |
+          Industrial Weighing Scale |
+          Digital Measurement Device |
+          Industrial Measuring Instruments |
+          Portable Industrial Weighing Scale |
+          Industrial Weight Scale Machine |
+          Automotive Measuring Tools |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Headsets & Audio Devices</h4>
+        <p>
+          Audio Devices | Headsets Devices |
+          Wireless Usb Headset |
+          Bluetooth Headsets for Phones |
+          Headphones for Tv Watching |
+          Wireless Headset for Phone |
+          Usb Headphone Adapter |
+        </p>
+      </div>
+
+      <div class="footer-group">
+        <h4>Security and Intercom Systems</h4>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Shop By Brands",
+  "settings": [
+    {
+      "type": "text",
+      "id": "left_heading",
+      "label": "Left Column Heading",
+      "default": "Shop By Brands >>"
+    },
+    {
+      "type": "text",
+      "id": "right_heading",
+      "label": "Right Column Heading",
+      "default": "Shop By Categories >>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_offer_ribbon",
+      "label": "Show Offer Ribbon",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer Ribbon Text",
+      "default": "Get 5% off"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand_group",
+      "name": "Brand Group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "group_title",
+          "label": "Brand Name",
+          "default": "Brand Name"
+        },
+        {
+          "type": "textarea",
+          "id": "group_items",
+          "label": "Brand Links / Text",
+          "default": "Brand items separated by |"
+        }
+      ]
+    },
+    {
+      "type": "category_group",
+      "name": "Category Group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "group_title",
+          "label": "Category Name",
+          "default": "Category Name"
+        },
+        {
+          "type": "textarea",
+          "id": "group_items",
+          "label": "Category Links / Text",
+          "default": "Category items separated by |"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Brands & Categories",
+      "blocks": [
+        {
+          "type": "brand_group",
+          "settings": {
+            "group_title": "Fanvil"
+          }
+        },
+        {
+          "type": "brand_group",
+          "settings": {
+            "group_title": "Peplink"
+          }
+        },
+        {
+          "type": "brand_group",
+          "settings": {
+            "group_title": "Teltonika"
+          }
+        },
+        {
+          "type": "brand_group",
+          "settings": {
+            "group_title": "Yeastar"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Barcode Printers"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Scanners"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Networking Solutions"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "VoIP Phones"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Industrial Measuring Equipment"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Headsets & Audio Devices"
+          }
+        },
+        {
+          "type": "category_group",
+          "settings": {
+            "group_title": "Security and Intercom Systems"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

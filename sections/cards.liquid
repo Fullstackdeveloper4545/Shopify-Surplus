@@ -1,0 +1,292 @@
+<section class="product-grid">
+  {% assign collection = section.settings.collection %}
+
+  {% if collection != blank %}
+    {% for product in collection.products limit: section.settings.limit %}
+      {% assign qty = product.variants.first.inventory_quantity %}
+
+      <div class="product-card {% if forloop.first %}product-card--large{% endif %}">
+
+        <!-- IMAGE + BADGES -->
+        <div class="image-wrap">
+
+          {% if qty > 5 %}
+            <span class="badge available">Available {{ qty }}</span>
+          {% elsif qty > 0 %}
+            <span class="badge low">Low Stock {{ qty }}</span>
+          {% else %}
+            <span class="badge out">Out of Stock</span>
+          {% endif %}
+
+          {% if product.category != blank %}
+            <span class="badge category">
+              {{ product.category | split: '>' | last }}
+            </span>
+          {% endif %}
+
+          <img
+            src="{{ product.featured_image | img_url: '600x' }}"
+            alt="{{ product.title }}"
+          >
+        </div>
+
+        <!-- TITLE -->
+        <h3>{{ product.title }}</h3>
+
+        <!-- ONE LINE DESCRIPTION -->
+        <p class="desc">
+          {{ product.description | strip_html | truncatewords: 10 }}
+        </p>
+
+        <!-- FORCE USD PRICE -->
+        <p class="price">
+          ${{ product.price | divided_by: 100.0 | round: 2 }}
+        </p>
+        {% if product.options_with_values.size > 0 %}
+  <div class="options">
+
+    {% for option in product.options_with_values %}
+      <div class="option-group">
+        <span class="option-label">
+          {{ option.name }}:
+        </span>
+
+        {% for value in option.values %}
+          <span class="option-pill">
+            {{ value }}
+          </span>
+        {% endfor %}
+
+      </div>
+    {% endfor %}
+
+  </div>
+{% endif %}
+
+
+        <!-- ACTIONS -->
+       <div class="qty">
+  <button type="button" class="qty-minus">−</button>
+  <span class="qty-value">1</span>
+  <button type="button" class="qty-plus">+</button>
+</div>
+
+
+        <!-- BOTTOM STATUS MESSAGE -->
+        {% if qty > 0 and qty <= 5 %}
+          <div class="warning">Below minimum (5)</div>
+        {% elsif qty == 0 %}
+          <div class="danger">Needs Restocking!</div>
+        {% endif %}
+
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align:center;">Please select a collection</p>
+  {% endif %}
+</section>
+
+<div class="shop-btn-wrap">
+  <button class="shop-now">Shop Now</button>
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".qty").forEach(qtyBox => {
+    const minus = qtyBox.querySelector(".qty-minus");
+    const plus = qtyBox.querySelector(".qty-plus");
+    const value = qtyBox.querySelector(".qty-value");
+
+    minus.addEventListener("click", () => {
+      let current = parseInt(value.textContent);
+      if (current > 1) {
+        value.textContent = current - 1;
+      }
+    });
+
+    plus.addEventListener("click", () => {
+      let current = parseInt(value.textContent);
+      value.textContent = current + 1;
+    });
+  });
+});
+</script>
+
+
+<style>
+.product-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  padding: 40px;
+  font-family: Inter, sans-serif;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.product-card {
+  width: 280px;
+  min-height: 460px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+}
+.product-card--large { width: 300px; }
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+}
+
+/* IMAGE */
+.image-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.image-wrap img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* BADGES */
+.badge {
+  position: absolute;
+  top: 12px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 20px;
+  color: #fff;
+}
+.badge.available { background: #22c55e; left: 12px; }
+.badge.low { background: #f59e0b; left: 12px; }
+.badge.out { background: #ef4444; left: 12px; }
+.badge.category { background: #1f2937; right: 12px; }
+
+/* TEXT */
+h3 { margin: 14px 0 6px; font-size: 16px; }
+.desc { font-size: 13px; color: #6b7280; }
+.price { font-size: 22px; color: #f97316; font-weight: 700; }
+
+/* ACTIONS */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;                 /* ↓ reduce space between - 5 + */
+  padding: 4px 8px;         /* ↓ reduce left & right padding */
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+}
+
+.qty button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.details {
+  border: 1px solid #f97316;
+  color: #f97316;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #fff;
+}
+.details:hover {
+  background: #f97316;
+  color: #fff;
+}
+
+/* BOTTOM STATUS */
+.warning {
+  background: #fff7ed;
+  color: #f59e0b;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+.danger {
+  background: #fee2e2;
+  color: #ef4444;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* SHOP BUTTON */
+.shop-btn-wrap {
+  text-align: center;
+  margin-top: 40px;
+}
+.shop-now {
+  background: #f97316;
+  color: #fff;
+  font-size: 16px;
+  padding: 14px 36px;
+  border-radius: 30px;
+  border: none;
+}
+.options {
+  margin-top: 8px;
+}
+
+.option-group {
+  margin-top: 6px;
+}
+
+.option-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-right: 6px;
+}
+
+.option-pill {
+  display: inline-block;
+  font-size: 11px;
+  background: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 14px;
+  margin: 4px 4px 0 0;
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Product Cards Grid",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Select collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Number of products",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Cards Grid"
+    }
+  ]
+}
+{% endschema %}

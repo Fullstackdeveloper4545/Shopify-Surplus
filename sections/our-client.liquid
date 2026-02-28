@@ -1,0 +1,231 @@
+<style>
+  .testimonials {
+    padding: 80px 40px;
+    background: #ffffff;
+    font-family: Inter, sans-serif;
+  }
+
+  .testimonials h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 12px;
+  }
+
+  .testimonials h2 span {
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #f97316;
+    margin: 12px auto 0;
+    border-radius: 4px;
+  }
+
+  .testimonial-grid {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .testimonial-card {
+    width: 280px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: all 0.25s ease;
+  }
+
+  /* Hover effect */
+  .testimonial-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.12);
+  }
+
+  .testimonial-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .testimonial-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .verified {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    margin-bottom: 16px;
+  }
+
+  .stars {
+    color: #fbbf24;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+</style>
+
+<div class="testimonials">
+  <h2>
+    Our Clients Say
+    <span></span>
+  </h2>
+
+  <div class="testimonial-grid">
+
+    <!-- Card 1 -->
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-name">Bruce P. Smith</div>
+        <div class="verified">✓</div>
+      </div>
+      <div class="testimonial-text">
+        "As expected. The scanner performs exactly as described and setup was easy."
+      </div>
+      <div class="stars">★★★★★</div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-name">Zachary Seth Christopher</div>
+        <div class="verified">✓</div>
+      </div>
+      <div class="testimonial-text">
+        "Awesome product and amazingly fast shipping! The quality exceeded my expectations."
+      </div>
+      <div class="stars">★★★★★</div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-name">Lisa H</div>
+        <div class="verified">✓</div>
+      </div>
+      <div class="testimonial-text">
+        "Excellent delivery service and excellent product quality. I'd order again."
+      </div>
+      <div class="stars">★★★★★</div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <div class="testimonial-name">Thomas Schmittinger</div>
+        <div class="verified">✓</div>
+      </div>
+      <div class="testimonial-text">
+        "Fast shipping and accurate item description. I'm very satisfied with the service and communication."
+      </div>
+      <div class="stars">★★★★★</div>
+    </div>
+
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Client Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section Heading",
+      "default": "Our Clients Say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "client_name",
+          "label": "Client Name",
+          "default": "Client Name"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review Text",
+          "default": "Client review goes here."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show Verified Badge",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Clients Say",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "client_name": "Bruce P. Smith",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "client_name": "Zachary Seth Christopher",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "client_name": "Lisa H",
+            "rating": 5,
+            "verified": true
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "client_name": "Thomas Schmittinger",
+            "rating": 5,
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
